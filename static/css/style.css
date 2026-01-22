@@ -1,0 +1,12 @@
+body{
+  background-color:darkgreen;
+  color:red;
+
+  }
+.navbar-light .navbar-brand {
+    color: red;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: red;
+}

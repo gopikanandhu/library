@@ -1,0 +1,66 @@
+{% extends 'base.html'%}
+<!--<!DOCTYPE html>-->
+<!--{% load static %}-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--    <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>VIEW BOOKS</h1>-->
+<!--<img src="{% static 'images/beef-burger.jpg'%}" height="500px" width="100%">-->
+<!--</body>-->
+<!--</html>-->
+
+<!--</html>-->
+
+{% block content %}
+<div class="container text-center w-75 p-5 mt-5 border border-2 border-danger">
+<h1>Viewbooks</h1>
+    <table class="table table-bordered border-danger mt-4">
+        <tr>
+            <th>Title</th>
+             <th>Author</th>
+             <th>Price</th>
+             <th>Pages</th>
+             <th>Language</th>
+             <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    {% for i in books %}
+        <tr>
+            <td>{{i.title}}</td>
+            <td>{{i.author}}</td>
+            <td>{{i.pages}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.language}}</td>
+            <td>
+                <img src="{{i.image.url}}" height="80" width="60">
+            </td>
+            <td>
+                <a class="btn btn-danger" href="{% url 'books:detail' i.id %}">Detail</a>
+                <a class="btn btn-danger" href="{% url 'books:edit' i.id %}">Edit</a>
+                <a class="btn btn-danger" href="{% url 'books:delete' i.id %}">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+
+    </table>
+
+<!--<ol>-->
+<!--    {% for i in books %}-->
+<!--    <li>Book Details</li>-->
+
+<!--      <ul>-->
+<!--        <li>Title: {{i.title}}</li>-->
+<!--         <li>Author: {{i.author}}</li>-->
+<!--         <li>Pages: {{i.pages}}</li>-->
+<!--         <li>Price: {{i.price}}</li>-->
+<!--         <li>Language: {{i.language}}</li>-->
+<!--         <li>Image: <img src="{{i.image.url}}" height="80" width="60"></li>-->
+<!--     </ul>-->
+<!--    {% endfor %}-->
+<!--</ol>-->
+<!--</div>-->
+<!--{% endblock %}-->
